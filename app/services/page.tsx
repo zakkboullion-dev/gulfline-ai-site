@@ -1,13 +1,14 @@
-import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
+import { pageMetadata } from '@/lib/site'
 import { Globe, ShoppingBag, Bot, PhoneCall, Workflow, Database, Mail, LayoutDashboard, Users, CheckCircle2, ArrowRight, BarChart3, Cable } from 'lucide-react'
 
-export const metadata: Metadata = {
-  title: 'Services — Gulfline AI',
-  description: 'Gulfline AI services in Lake Charles, LA — free website builds with $29.99/mo hosting, CRM integration, data analytics dashboards, and custom integrations between the programs your business already uses.',
-}
+export const metadata = pageMetadata({
+  title: 'Web Design, CRM Integration & Analytics | Gulfline AI, Lake Charles',
+  description: 'Gulfline AI services in Lake Charles, LA: free website design with $29.99/mo hosting, CRM integration, data analytics dashboards, and custom integrations between the programs your business already uses.',
+  path: '/services',
+})
 
 type Service = { id?: string; icon: typeof Globe; title: string; description: string; features: string[] }
 
@@ -17,9 +18,9 @@ const services: Service[] = [
   {
     id: 'websites',
     icon: Globe,
-    title: 'Websites & Hosting',
-    description: 'A custom website for your business, built free. Then $29.99/mo keeps it online with hosting and SSL. Edits after launch are quoted separately, so you only pay for what you ask for.',
-    features: ['Custom design built from scratch, not a template', 'Mobile-first, fully responsive', 'Fast load times set up for search', 'Contact forms with lead capture', 'Hosting and SSL included in the monthly', 'Cancel anytime'],
+    title: 'Website Design & Hosting',
+    description: 'A custom website for your business, built free. Then $29.99/mo keeps it online with hosting and SSL, and edits after launch are quoted separately. Or pick the $79/mo Care plan: hosting plus up to 30 minutes of edits a month, handled for you.',
+    features: ['Custom design built from scratch, not a template', 'Mobile-first, fully responsive', 'Fast load times set up for search', 'Contact forms with lead capture', 'Hosting and SSL included in the monthly', 'Optional $79/mo Care plan for small changes'],
   },
   {
     id: 'crm',
@@ -106,7 +107,7 @@ export default function ServicesPage() {
             className="pointer-events-none absolute"
             style={{ right: '-4%', top: '50%', transform: 'translateY(-50%)', width: 'clamp(280px, 38vw, 520px)', opacity: 0.045, filter: 'blur(1px)' }}
           >
-            <img src="/images/logo-icon-only.png" alt="" style={{ width: '100%', height: 'auto' }} />
+            <img src="/images/logo-watermark.webp" alt="" width={700} height={467} loading="lazy" decoding="async" style={{ width: '100%', height: 'auto' }} />
           </div>
           <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-32" style={{ background: 'linear-gradient(to bottom, transparent, var(--navy))' }} />
 
@@ -126,6 +127,7 @@ export default function ServicesPage() {
                 <span style={{ color: 'var(--cyan)', fontStyle: 'italic' }}>Needs Online.</span>
               </h1>
               <p style={{ fontSize: 'clamp(1rem, 2vw, 1.2rem)', color: 'var(--muted)', lineHeight: 1.75, maxWidth: '36rem', marginBottom: '2.5rem' }}>
+                Web design, CRM integration, analytics and AI tools from a Lake Charles team.
                 We build your website free and host it for $29.99/mo. Then we connect it to your CRM, your numbers, and the programs you already run.
               </p>
               <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>

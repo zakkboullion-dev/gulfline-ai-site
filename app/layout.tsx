@@ -1,11 +1,11 @@
 import React from "react"
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { Inter, Barlow } from 'next/font/google'
 
 import './globals.css'
 import { BartWidget } from '@/components/bart-widget'
 import { Tracking } from '@/components/tracking'
-import { liveSocials } from '@/lib/site'
+import { liveSocials, shareImage } from '@/lib/site'
 
 const inter = Inter({ 
   subsets: ['latin'],
@@ -17,35 +17,27 @@ const barlow = Barlow({
   subsets: ['latin'],
   variable: '--font-barlow',
   display: 'swap',
-  weight: ['500', '600', '700', '800', '900'],
+  // 900 was loaded but never used. Italic is used (hero accents, quotes), so it stays.
+  weight: ['500', '600', '700', '800'],
   style: ['normal', 'italic'],
 })
 
+// Site-wide defaults. Each page sets its own title, description, canonical and share
+// data (pageMetadata in lib/site.ts). These only show on pages that don't, such as the
+// 404, so they deliberately differ from the homepage's.
 export const metadata: Metadata = {
-  title: 'Gulfline AI — Free Website Builds, CRM Integration & Analytics | Lake Charles, Louisiana',
-  description: 'Gulfline AI builds your business website free, then hosts it for $29.99/mo. Lake Charles team for websites, CRM integration, data analytics, and custom integrations between the programs you already use.',
+  title: 'Gulfline AI | Web Design & AI Tools in Lake Charles, LA',
+  description: 'Gulfline AI is a Lake Charles, Louisiana team for website design and hosting, CRM integration, analytics, and AI tools.',
   metadataBase: new URL('https://gulflineai.com'),
   openGraph: {
-    title: 'Your Website, Built Free — Gulfline AI | Lake Charles, LA',
-    description: 'We build your business website free, then $29.99/mo keeps it online. CRM integration, data analytics, and custom integrations when you are ready for more.',
-    url: 'https://gulflineai.com',
     siteName: 'Gulfline AI',
     locale: 'en_US',
     type: 'website',
-    images: [
-      {
-        url: '/images/logo-hero-final.png',
-        width: 1200,
-        height: 630,
-        alt: 'Gulfline AI',
-      },
-    ],
+    images: [shareImage],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Your Website, Built Free — Gulfline AI | Lake Charles, LA',
-    description: 'We build your business website free, then $29.99/mo keeps it online. CRM integration, data analytics, and custom integrations when you are ready for more.',
-    images: ['/images/logo-hero-final.png'],
+    images: [shareImage.url],
   },
   robots: {
     index: true,
@@ -66,13 +58,20 @@ export const metadata: Metadata = {
   },
 }
 
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+}
+
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
+  '@type': 'ProfessionalService',
+  '@id': 'https://gulflineai.com/#business',
   name: 'Gulfline AI',
   url: 'https://gulflineai.com',
-  logo: 'https://gulflineai.com/images/logo-hero-final.png',
-  image: 'https://gulflineai.com/images/logo-hero-final.png',
+  logo: 'https://gulflineai.com/images/icon-512.png',
+  image: 'https://gulflineai.com/images/og.png',
   email: 'gulflineai@gmail.com',
   telephone: '+1-337-287-0105',
   contactPoint: {
@@ -127,7 +126,6 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${barlow.variable}`}>
       <head>
-        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

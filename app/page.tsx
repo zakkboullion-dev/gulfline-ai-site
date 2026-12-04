@@ -1,4 +1,6 @@
 import Link from 'next/link'
+import { pageMetadata } from '@/lib/site'
+import { PlanCards } from '@/components/plan-cards'
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
 import {
@@ -7,9 +9,15 @@ import {
   ArrowRight, ExternalLink, PhoneCall, BarChart3, Cable, CheckCircle2,
 } from 'lucide-react'
 
+export const metadata = pageMetadata({
+  title: 'Free Website Design & Hosting in Lake Charles, LA | Gulfline AI',
+  description: 'We design and build your business website free, then host it for $29.99/mo. Lake Charles team for websites, CRM integration, analytics and AI tools.',
+  path: '/',
+})
+
 const pillars = [
   {
-    icon: Globe, anchor: 'websites', title: 'Websites & Hosting',
+    icon: Globe, anchor: 'websites', title: 'Website Design & Hosting',
     desc: 'A custom site for your business, built free. Then $29.99/mo keeps it online with hosting and SSL. Changes after launch are quoted before we touch anything.',
     points: ['Designed for your business, not a template', 'Built for phones first and fast to load', 'Hosting and SSL handled for you'],
   },
@@ -57,12 +65,12 @@ const portfolio: { name: string; url: string; tags: string[]; desc: string; part
 
 const faqs = [
   { q: 'What does Gulfline AI build?',             a: 'Websites and hosting, CRM integrations, analytics dashboards, and custom connections between the programs you already use. We also build Shopify stores, web apps, AI chatbots, and AI voice agents.' },
-  { q: 'What does it cost?',                        a: 'A standard business website is built free, then $29.99/mo for hosting. Edits after launch and everything else (stores, apps, CRM, analytics, integrations) are quoted before we start, so you see the number first.' },
+  { q: 'What does it cost?',                        a: 'A standard business website is built free, then $29.99/mo for hosting, or $79/mo for the Care plan, which adds up to 30 minutes of edits a month. Other edits and everything else (stores, apps, CRM, analytics, integrations) are quoted before we start, so you see the number first.' },
   { q: 'What happens if I cancel hosting?',         a: 'You can cancel anytime. The site comes down at the end of your last paid month. Your logo, photos, and text are always yours, and you can buy the site outright if you want to keep it.' },
   { q: 'Can you connect my existing tools?',        a: 'Yes. HubSpot, Salesforce, GoHighLevel, Google Workspace, Zapier, Make, and custom APIs. If a program has an API or an export, we can usually connect it.' },
   { q: 'How long does a project take?',             a: 'Landing pages in 2–5 days. Full sites and web apps typically 2–4 weeks depending on scope.' },
   { q: 'Do you work with marketing agencies?',      a: 'Yes. We partner as the technical build team — white-label or collaborative, your call.' },
-  { q: 'Where are you based?',                      a: 'Lake Charles, Louisiana. We work locally and remotely with clients everywhere.' },
+  { q: 'Where are you based?',                      a: 'Lake Charles, Louisiana. We build websites for businesses in Lake Charles and across Southwest Louisiana, and work remotely with clients anywhere.' },
   { q: 'What if I already have a site?',            a: 'Send us the link. We do redesigns and rebuilds too.' },
 ]
 
@@ -95,7 +103,7 @@ export default function HomePage() {
               filter: 'blur(1px)',
             }}
           >
-            <img src="/images/logo-icon-only.png" alt="" style={{ width: '100%', height: 'auto' }} />
+            <img src="/images/logo-watermark.webp" alt="" width={700} height={467} loading="lazy" decoding="async" style={{ width: '100%', height: 'auto' }} />
           </div>
 
           {/* Fade out bottom */}
@@ -134,14 +142,14 @@ export default function HomePage() {
                   margin: '0 auto 2.5rem',
                 }}
               >
-                We design and build your business a custom website at no charge, then host it
-                for $29.99 a month. When you want more, we connect it to your CRM, put your
+                Website design and hosting for businesses in Lake Charles and Southwest Louisiana.
+                We build your custom website at no charge, then host it for $29.99 a month. When you want more, we connect it to your CRM, put your
                 numbers on one dashboard, and get your programs talking to each other.
               </p>
 
               <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
                 <Link
-                  href="/contact"
+                  href="/free-website"
                   style={{
                     display: 'inline-flex',
                     alignItems: 'center',
@@ -323,8 +331,8 @@ export default function HomePage() {
                 </h2>
                 <p style={{ fontSize: 'clamp(1rem, 2vw, 1.15rem)', color: 'var(--muted)', lineHeight: 1.7, maxWidth: '36rem', margin: '0 auto 2rem' }}>
                   Most agencies charge $1,500–$3,000 just to build. We build yours for free.
-                  Then $29.99/mo keeps it online — fast, secure hosting with SSL. Need changes
-                  later? Edits are quoted separately, so you only pay for what you ask for.
+                  Then you pick a monthly plan: hosting only, or Care if you would rather hand
+                  the small changes to us too.
                 </p>
 
                 {/* Price — free build (was $1,500+), then hosting only. Edits are billed separately. */}
@@ -355,12 +363,14 @@ export default function HomePage() {
                     FREE
                   </span>
                 </div>
-                <p style={{ fontFamily: "var(--font-barlow), 'Barlow', sans-serif", fontWeight: 700, fontSize: 'clamp(1.1rem, 2.5vw, 1.5rem)', color: 'var(--white)', marginBottom: '2rem' }}>
-                  then just <span style={{ color: 'var(--cyan)' }}>$29.99/mo</span> for hosting
+                <p style={{ fontFamily: "var(--font-barlow), 'Barlow', sans-serif", fontWeight: 700, fontSize: 'clamp(1.1rem, 2.5vw, 1.5rem)', color: 'var(--white)', marginBottom: '1.75rem' }}>
+                  then pick your monthly plan
                 </p>
 
+                <PlanCards style={{ margin: '0 auto 2rem' }} />
+
                 <Link
-                  href="/contact"
+                  href="/free-website"
                   style={{
                     display: 'inline-flex', alignItems: 'center', gap: '0.5rem',
                     background: 'linear-gradient(135deg, #1B4FD8 0%, #2563EB 100%)',
@@ -374,7 +384,7 @@ export default function HomePage() {
                   Claim a Free Build <ArrowRight size={16} />
                 </Link>
                 <p style={{ marginTop: '1.1rem', fontSize: '0.8rem', color: 'rgba(240,244,255,0.4)', letterSpacing: '0.02em' }}>
-                  Free build · $29.99/mo hosting · Cancel anytime · Edits quoted separately
+                  Free build · $29.99/mo hosting or $79/mo Care · First call is free
                 </p>
               </div>
             </div>
@@ -429,8 +439,19 @@ export default function HomePage() {
               <div className="scroll-track">
                 {services.map((s, i) => {
                   const Icon = s.icon
+                  // The second half is a visual copy for the seamless loop: hidden from
+                  // screen readers and search, and not a heading, so the list reads once.
+                  const isLoopCopy = i >= baseServices.length
+                  const Title = isLoopCopy ? 'span' : 'h3'
                   return (
-                    <Link href="/services" key={i} className="service-card" style={{ textDecoration: 'none' }}>
+                    <Link
+                      href="/services"
+                      key={i}
+                      className="service-card"
+                      style={{ textDecoration: 'none' }}
+                      aria-hidden={isLoopCopy || undefined}
+                      tabIndex={isLoopCopy ? -1 : undefined}
+                    >
                       <div
                         style={{
                           width: 40, height: 40, borderRadius: 10,
@@ -441,8 +462,9 @@ export default function HomePage() {
                       >
                         <Icon size={20} color="var(--cyan)" />
                       </div>
-                      <h3
+                      <Title
                         style={{
+                          display: 'block',
                           fontFamily: "var(--font-barlow), 'Barlow', sans-serif",
                           fontWeight: 600,
                           fontSize: '1rem',
@@ -451,7 +473,7 @@ export default function HomePage() {
                         }}
                       >
                         {s.title}
-                      </h3>
+                      </Title>
                       <p style={{ fontSize: '0.85rem', color: 'var(--muted)', lineHeight: 1.6 }}>
                         {s.desc}
                       </p>

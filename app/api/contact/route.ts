@@ -3,7 +3,12 @@ import { emailLead } from '@/lib/lead-email'
 import { rateLimit, getIP } from '@/lib/rate-limit'
 
 // Allowed fields — whitelist only, nothing else passes through
-const ALLOWED_FIELDS = ['timestamp', 'submissionId', 'name', 'email', 'phone', 'businessName', 'location', 'industry', 'service', 'message', 'source']
+const ALLOWED_FIELDS = ['timestamp', 'submissionId', 'name', 'email', 'phone', 'businessName', 'location', 'industry', 'service', 'message', 'source', 'form', 'onlineNow']
+
+// The /free-website claim page posts here too, with form: 'free-website'. Its rules
+// differ: business name and phone are required, email is optional, and the email
+// subject starts "Free website claim:" so these leads stand out in the inbox.
+const ONLINE_NOW_CHOICES = ['No website', 'Facebook page only', 'A website that needs work', 'Not sure']
 const MAX_FIELD_LENGTH = 1000
 
 function sanitizeString(val: unknown, maxLen = MAX_FIELD_LENGTH): string {
@@ -69,6 +74,7 @@ export async function POST(req: NextRequest) {
   }
 
   // ── Validate required fields ──
+  const isClaim = body.form === 'free-website'
   const name = sanitizeString(body.name)
   const email = sanitizeString(body.email, 200)
   const phone = sanitizeString(body.phone, 30)
@@ -76,9 +82,20 @@ export async function POST(req: NextRequest) {
   if (!name || name.length < 2) {
     return NextResponse.json({ ok: false, error: 'Name is required' }, { status: 400 })
   }
-  if (!email || !validateEmail(email)) {
+  if (isClaim) {
+    if (sanitizeString(body.businessName).length < 2) {
+      return NextResponse.json({ ok: false, error: 'Business name is required' }, { status: 400 })
+    }
+    if (phone.replace(/\D/g, '').length < 10) {
+      return NextResponse.json({ ok: false, error: 'A phone number is required' }, { status: 400 })
+    }
+    if (email && !validateEmail(email)) {
+      return NextResponse.json({ ok: false, error: 'That email address does not look right' }, { status: 400 })
+    }
+  } else if (!email || !validateEmail(email)) {
     return NextResponse.json({ ok: false, error: 'Valid email is required' }, { status: 400 })
   }
+  const onlineNow = ONLINE_NOW_CHOICES.includes(body.onlineNow) ? String(body.onlineNow) : ''
 
   // ── Build clean whitelist-only payload ──
   const cleanPayload = {
@@ -92,7 +109,7 @@ export async function POST(req: NextRequest) {
     industry: sanitizeString(body.industry, 100),
     service: sanitizeString(body.service, 200),
     message: sanitizeString(body.message, 2000),
-    source: 'gulflineai.com/contact',
+    source: isClaim ? 'gulflineai.com/free-website (Free website claim)' : 'gulflineai.com/contact',
     // Explicit opt-in only: anything but a literal true is a no.
     marketingOptIn: body.marketingOptIn === true,
   }
@@ -101,8 +118,11 @@ export async function POST(req: NextRequest) {
   // The portal used to be primary, but it's no longer checked day to day, so a
   // lead could land there successfully and never be seen. Email is where we look.
   const emailOk = await emailLead(
-    `New lead: ${name}${cleanPayload.businessName ? ` (${cleanPayload.businessName})` : ''}`,
+    isClaim
+      ? `Free website claim: ${cleanPayload.businessName} (${name})`
+      : `New lead: ${name}${cleanPayload.businessName ? ` (${cleanPayload.businessName})` : ''}`,
     [
+      ...(isClaim ? [['Form', 'Free website claim'] as [string, string]] : []),
       ['Name', name],
       ['Email', email],
       ['Phone', phone],
@@ -110,12 +130,13 @@ export async function POST(req: NextRequest) {
       ['Location', cleanPayload.location],
       ['Industry', cleanPayload.industry],
       ['Service', cleanPayload.service],
+      ['Online now', onlineNow],
       ['Message', cleanPayload.message],
       ['Marketing opt-in', cleanPayload.marketingOptIn ? 'yes' : 'no'],
       ['Source', cleanPayload.source],
       ['Submission', cleanPayload.submissionId],
     ],
-    email,
+    email || undefined,
   )
 
   // ── 2. The client portal (backup) ──
@@ -129,18 +150,21 @@ export async function POST(req: NextRequest) {
     cleanPayload.businessName && `Business: ${cleanPayload.businessName}`,
     cleanPayload.location && `Location: ${cleanPayload.location}`,
     cleanPayload.industry && `Industry: ${cleanPayload.industry}`,
+    onlineNow && `Online now: ${onlineNow}`,
   ]
     .filter(Boolean)
     .join(' · ')
   const topic = [
-    `[gulflineai.com contact]${contextBits ? ' ' + contextBits : ''}`,
+    `[${isClaim ? 'gulflineai.com free website claim' : 'gulflineai.com contact'}]${contextBits ? ' ' + contextBits : ''}`,
     cleanPayload.message || '(no message)',
   ]
     .join('\n\n')
     .slice(0, 2000) // portal-side cap (call_requests.topic CHECK)
 
   let portalOk = false
-  try {
+  // The portal intake was built around an email address (not checked whether it accepts
+  // a blank one), so a claim without an email skips it and goes by email/sheet only.
+  if (email) try {
     const portalRes = await fetch(PORTAL_INTAKE_URL, {
       method: 'POST',
       headers: {
@@ -176,7 +200,7 @@ export async function POST(req: NextRequest) {
       const sheetRes = await fetch(SHEET_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(cleanPayload),
+        body: JSON.stringify({ ...cleanPayload, onlineNow }),
         redirect: 'follow',
       })
       // A sheet that answers with an error must not count as delivered.

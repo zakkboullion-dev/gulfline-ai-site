@@ -3,11 +3,16 @@ import Link from 'next/link'
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
 import { Instagram, ExternalLink, ArrowRight, BookOpen } from 'lucide-react'
-import { socials as socialLinks } from '@/lib/site'
+import { socials as socialLinks, pageMetadata } from '@/lib/site'
 
+// Kept out of search results until there is real content here; links are still followed.
 export const metadata: Metadata = {
-  title: 'Content — Gulfline AI',
-  description: 'Web development tips, tutorials, and resources from Gulfline AI in Lake Charles, LA. Follow our content on Instagram, TikTok, and YouTube — and get notified when our Skool course launches.',
+  ...pageMetadata({
+    title: 'Content | Gulfline AI',
+    description: 'Website and automation tips from Gulfline AI in Lake Charles, LA. Follow along on Instagram and Facebook, and get notified when our course launches.',
+    path: '/content',
+  }),
+  robots: { index: false, follow: true },
 }
 
 // URLs live in lib/site.ts. A platform with no URL yet shows "Coming soon" instead of a link.
@@ -50,7 +55,7 @@ export default function ContentPage() {
             className="pointer-events-none absolute"
             style={{ right: '-4%', top: '50%', transform: 'translateY(-50%)', width: 'clamp(260px, 35vw, 480px)', opacity: 0.04, filter: 'blur(1px)' }}
           >
-            <img src="/images/logo-icon-only.png" alt="" style={{ width: '100%', height: 'auto' }} />
+            <img src="/images/logo-watermark.webp" alt="" width={700} height={467} loading="lazy" decoding="async" style={{ width: '100%', height: 'auto' }} />
           </div>
           <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-32" style={{ background: 'linear-gradient(to bottom, transparent, var(--navy))' }} />
 

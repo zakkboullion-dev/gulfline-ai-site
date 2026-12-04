@@ -1,9 +1,18 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
 import { Network, Database, GitBranch, LayoutDashboard, X } from 'lucide-react'
+
+// Orphan page with the older message: kept out of search until it is rewritten.
+// When it is, remove the robots line, write a real description, and add it to the sitemap.
+export const metadata: Metadata = {
+  title: 'AI Workflow Systems | Gulfline AI',
+  alternates: { canonical: '/solutions' },
+  robots: { index: false, follow: true },
+}
 
 export default function SolutionsPage() {
   return (

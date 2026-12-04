@@ -1,15 +1,16 @@
-import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
+import { pageMetadata } from '@/lib/site'
 import { ExternalLink, ArrowRight, Heart, Church, HandHeart, Clock } from 'lucide-react'
 import { SitePreview } from '@/components/site-preview'
 
-export const metadata: Metadata = {
-  title: 'Nonprofits — Gulfline AI',
+export const metadata = pageMetadata({
+  title: 'Free Websites for Churches & Nonprofits in Calcasieu Parish | Gulfline AI',
   description:
     'Gulfline AI donates website design and development to small churches and nonprofits in Calcasieu Parish, Louisiana. A professional web presence for the organizations that hold our community together.',
-}
+  path: '/nonprofit',
+})
 
 // What the donated build includes
 const included = [

@@ -1,12 +1,13 @@
-import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
+import { pageMetadata } from '@/lib/site'
 
-export const metadata: Metadata = {
-  title: 'Privacy Policy — Gulfline AI',
+export const metadata = pageMetadata({
+  title: 'Privacy Policy | Gulfline AI',
   description: 'Privacy Policy for Gulfline AI. Learn how we collect, use, and protect your information.',
-}
+  path: '/privacy',
+})
 
 const sections = [
   {

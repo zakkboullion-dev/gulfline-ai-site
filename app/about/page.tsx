@@ -1,13 +1,14 @@
-import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
+import { pageMetadata } from '@/lib/site'
 import { ArrowRight, Globe, Zap, Users, ShieldCheck } from 'lucide-react'
 
-export const metadata: Metadata = {
-  title: 'About — Gulfline AI',
+export const metadata = pageMetadata({
+  title: 'About Gulfline AI | Lake Charles Web Design & AI Team',
   description: 'Gulfline AI is a Lake Charles, Louisiana web development company. We build and host business websites, integrate CRMs, build analytics dashboards, and connect the programs a business already uses.',
-}
+  path: '/about',
+})
 
 const pillars = [
   {
@@ -68,7 +69,7 @@ export default function AboutPage() {
               opacity: 0.04, filter: 'blur(1px)',
             }}
           >
-            <img src="/images/logo-icon-only.png" alt="" style={{ width: '100%', height: 'auto' }} />
+            <img src="/images/logo-watermark.webp" alt="" width={700} height={467} loading="lazy" decoding="async" style={{ width: '100%', height: 'auto' }} />
           </div>
 
           <div
@@ -95,7 +96,7 @@ export default function AboutPage() {
                 <span style={{ color: 'var(--cyan)', fontStyle: 'italic' }}>Built for Business.</span>
               </h1>
               <p style={{ fontSize: 'clamp(1rem, 2vw, 1.2rem)', color: 'var(--muted)', lineHeight: 1.75, maxWidth: '38rem' }}>
-                Gulfline AI is a web development and AI automation company based in Lake Charles, Louisiana. We build and host business websites, then connect them to the CRM, the reporting, and the other programs a business already runs.
+                Gulfline AI is a web design company in Lake Charles, Louisiana, with AI automation built in. We build and host business websites, then connect them to the CRM, the reporting, and the other programs a business already runs.
               </p>
             </div>
           </div>

@@ -1,14 +1,15 @@
-import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
+import { pageMetadata } from '@/lib/site'
 import { ExternalLink, ArrowRight, Lock } from 'lucide-react'
 import { SitePreview } from '@/components/site-preview'
 
-export const metadata: Metadata = {
-  title: 'Portfolio — Gulfline AI',
-  description: 'Web projects built by Gulfline AI in Lake Charles, Louisiana — local business sites, political campaign pages, seafood companies, and more. Real work for real clients.',
-}
+export const metadata = pageMetadata({
+  title: 'Website Portfolio: Lake Charles Businesses & Churches | Gulfline AI',
+  description: 'Web projects built by Gulfline AI in Lake Charles, Louisiana: local business sites, church websites, political campaign pages, seafood companies, and more. Real work for real clients.',
+  path: '/portfolio',
+})
 
 const projects = [
   {
@@ -99,7 +100,7 @@ export default function PortfolioPage() {
             className="pointer-events-none absolute"
             style={{ left: '-4%', top: '50%', transform: 'translateY(-50%)', width: 'clamp(260px, 35vw, 480px)', opacity: 0.04, filter: 'blur(1px)' }}
           >
-            <img src="/images/logo-icon-only.png" alt="" style={{ width: '100%', height: 'auto' }} />
+            <img src="/images/logo-watermark.webp" alt="" width={700} height={467} loading="lazy" decoding="async" style={{ width: '100%', height: 'auto' }} />
           </div>
           <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-32" style={{ background: 'linear-gradient(to bottom, transparent, var(--navy))' }} />
 

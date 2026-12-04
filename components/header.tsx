@@ -40,8 +40,10 @@ export function Header() {
         {/* Logo — full size */}
         <Link href="/" className="flex items-center gap-3" style={{ textDecoration: 'none' }}>
           <img
-            src="/images/logo-g-mark.png"
+            src="/images/logo-g-mark-96.png"
             alt="Gulfline AI"
+            width={44}
+            height={48}
             style={{ height: '48px', width: 'auto' }}
           />
           <span style={{

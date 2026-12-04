@@ -12,8 +12,11 @@ export function Footer() {
           <div className="space-y-4 lg:col-span-1">
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
               <img
-                src="/images/logo-g-mark.png"
+                src="/images/logo-g-mark-96.png"
                 alt="Gulfline AI"
+                width={33}
+                height={36}
+                loading="lazy"
                 style={{ height: '36px', width: 'auto' }}
               />
               <span style={{
