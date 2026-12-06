@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from 'react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 
 interface Message {
   role: 'user' | 'assistant'
@@ -16,7 +17,14 @@ const WELCOME: Message = {
   links: [],
 }
 
+// Client-branded demo pages under /preview are not Gulfline-branded, so Bart stays off them.
 export function BartWidget() {
+  const pathname = usePathname()
+  if (pathname?.startsWith('/preview')) return null
+  return <BartChat />
+}
+
+function BartChat() {
   const [open, setOpen] = useState(false)
   const [messages, setMessages] = useState<Message[]>([WELCOME])
   const [input, setInput] = useState('')
