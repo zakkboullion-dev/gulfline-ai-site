@@ -31,6 +31,44 @@ async function loadPhoto(file: File): Promise<Photo> {
   }
 }
 
+type TintWindow = { label: string; points: [number, number][] }
+
+// How dark a shade looks, as the opacity of near-black laid over the glass. Lower
+// percent lets less light through, so it is darker. Not a physical model, a visual one.
+function tintOpacity(shade: number) {
+  return Math.min(0.92, Math.max(0.2, 0.95 - (1.14 * shade) / 100))
+}
+
+// Photo with the traced windows darkened to one shade, edges softened by a pixel or two.
+function renderShade(img: HTMLImageElement, windows: TintWindow[], shade: number) {
+  const w = img.naturalWidth
+  const h = img.naturalHeight
+  const make = () => {
+    const c = document.createElement('canvas')
+    c.width = w
+    c.height = h
+    return [c, c.getContext('2d')!] as const
+  }
+  const [mask, m] = make()
+  m.fillStyle = '#fff'
+  for (const win of windows) {
+    m.beginPath()
+    win.points.forEach(([x, y], i) => (i ? m.lineTo(x * w, y * h) : m.moveTo(x * w, y * h)))
+    m.closePath()
+    m.fill()
+  }
+  const [tint, t] = make()
+  t.fillStyle = `rgba(6, 8, 10, ${tintOpacity(shade)})`
+  t.fillRect(0, 0, w, h)
+  t.globalCompositeOperation = 'destination-in'
+  t.filter = `blur(${Math.max(1, Math.round(w / 900))}px)`
+  t.drawImage(mask, 0, 0)
+  const [out, o] = make()
+  o.drawImage(img, 0, 0)
+  o.drawImage(tint, 0, 0)
+  return out.toDataURL('image/jpeg', 0.9)
+}
+
 export function TintPreview({ shop }: { shop: TintShop }) {
   const fileRef = useRef<HTMLInputElement>(null)
   const [photo, setPhoto] = useState<Photo | null>(null)
@@ -45,21 +83,35 @@ export function TintPreview({ shop }: { shop: TintShop }) {
   const [sent, setSent] = useState(false)
   const [formError, setFormError] = useState('')
 
-  async function makeOne(p: Photo, value: number, id: number) {
-    setResults((r) => ({ ...r, [value]: { state: 'loading' } }))
-    let next: Result
+  // One request finds the windows (Claude traces them); every shade is then drawn here
+  // in the browser, so switching shades is instant and the car itself is never redrawn.
+  async function makeAll(p: Photo, id: number) {
+    const all = (r: Result) => Object.fromEntries(shop.shades.map((v) => [v, r]))
+    setResults(all({ state: 'loading' }))
+    let windows: TintWindow[] | null = null
+    let message = 'Could not find the windows.'
     try {
-      const res = await fetch('/api/tint-preview', {
+      const res = await fetch('/api/tint-windows', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ shop: shop.slug, shade: value, image: p.data, mime: 'image/jpeg', width: p.width, height: p.height }),
+        body: JSON.stringify({ image: p.data, mime: 'image/jpeg' }),
       })
       const json = await res.json().catch(() => null)
-      next = json?.ok ? { state: 'done', src: json.image } : { state: 'error', message: json?.error || 'Could not make this one.' }
+      if (json?.ok) windows = json.windows
+      else message = json?.error || message
     } catch {
-      next = { state: 'error', message: 'Connection lost.' }
+      message = 'Connection lost.'
     }
-    if (runId.current === id) setResults((r) => ({ ...r, [value]: next }))
+    if (runId.current !== id) return
+    if (!windows) {
+      setResults(all({ state: 'error', message }))
+      return
+    }
+    const img = new Image()
+    img.src = p.src
+    await img.decode()
+    if (runId.current !== id) return
+    setResults(Object.fromEntries(shop.shades.map((v) => [v, { state: 'done', src: renderShade(img, windows!, v) }])))
   }
 
   async function onFile(file: File | undefined) {
@@ -76,7 +128,7 @@ export function TintPreview({ shop }: { shop: TintShop }) {
     setPhoto(p)
     setResults({})
     setPos(50)
-    shop.shades.forEach((v) => makeOne(p, v, id))
+    makeAll(p, id)
   }
 
   function reset() {
@@ -182,12 +234,12 @@ export function TintPreview({ shop }: { shop: TintShop }) {
                     {current?.state === 'error' ? (
                       <div>
                         <p style={{ margin: '0 0 12px' }}>{current.message}</p>
-                        <button type="button" className={s.secondary} onClick={() => makeOne(photo, shade, runId.current)}>
-                          Try {shade}% again
+                        <button type="button" className={s.secondary} onClick={() => makeAll(photo, runId.current)}>
+                          Try again
                         </button>
                       </div>
                     ) : (
-                      <span>Applying {shade}% tint… about 15 seconds</span>
+                      <span>Finding your windows… about 15 seconds</span>
                     )}
                   </div>
                 </>
