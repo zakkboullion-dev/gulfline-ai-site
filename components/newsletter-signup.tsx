@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { SuccessCheck } from '@/components/success-check'
 
 // Standalone list signup for the footer — for people who want the writing but
 // aren't ready to fill in a five-field contact form.
@@ -40,9 +41,10 @@ export function NewsletterSignup() {
 
   if (state === 'done') {
     return (
-      <p className="text-sm leading-relaxed text-white/60">
-        You&rsquo;re on the list. We&rsquo;ll send something worth reading, or nothing
-        at all.
+      <p role="status" className="flex items-start gap-3 text-sm leading-relaxed text-white/60">
+        <span style={{ flexShrink: 0 }}><SuccessCheck size={32} /></span>
+        <span>You&rsquo;re on the list. We&rsquo;ll send something worth reading, or nothing
+        at all.</span>
       </p>
     )
   }
@@ -73,8 +75,9 @@ export function NewsletterSignup() {
           style={{
             flex: '1 1 12rem',
             minWidth: 0,
+            minHeight: 44,
             padding: '0.55rem 0.75rem',
-            fontSize: '0.875rem',
+            fontSize: '1rem',
             color: '#F0F4FF',
             background: 'rgba(255,255,255,0.04)',
             border: '1px solid rgba(255,255,255,0.12)',
@@ -85,7 +88,8 @@ export function NewsletterSignup() {
           type="submit"
           disabled={state === 'sending'}
           style={{
-            padding: '0.55rem 1rem',
+            minHeight: 44,
+            padding: '0.55rem 1.1rem',
             fontSize: '0.875rem',
             fontWeight: 600,
             color: '#0B1220',

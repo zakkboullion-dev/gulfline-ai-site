@@ -3,7 +3,7 @@
 import React, { useState } from 'react'
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
-import { CheckCircle2, ArrowRight } from 'lucide-react'
+import { SuccessCheck } from '@/components/success-check'
 import { trackLead } from '@/lib/track'
 
 const industries = [
@@ -94,16 +94,8 @@ export default function ContactPage() {
         <Header />
         <main style={{ background: 'var(--navy)', minHeight: '80vh', display: 'flex', alignItems: 'center' }}>
           <div className="container mx-auto px-4 py-24 text-center lg:px-8">
-            <div
-              style={{
-                width: 72, height: 72, borderRadius: '50%',
-                background: 'rgba(34,211,238,0.1)',
-                border: '1px solid rgba(34,211,238,0.3)',
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
-                margin: '0 auto 1.5rem',
-              }}
-            >
-              <CheckCircle2 size={32} color="var(--cyan)" />
+            <div style={{ marginBottom: '1.5rem' }}>
+              <SuccessCheck size={72} />
             </div>
             <h1 style={{ fontFamily: "var(--font-barlow), 'Barlow', sans-serif", fontWeight: 700, fontSize: '2.5rem', color: 'var(--white)', marginBottom: '1rem' }}>
               We got it.
@@ -268,7 +260,9 @@ export default function ContactPage() {
                 </label>
 
                 <button type="submit" className="btn-primary" disabled={submitting}>
-                  {submitting ? 'Sending...' : 'Submit — We\'ll Reach Out Within 24 Hours'}
+                  <span key={submitting ? 'sending' : 'idle'} className="swap-in">
+                    {submitting ? <><span className="spinner" aria-hidden="true" /> Sending...</> : 'Submit — We\'ll Reach Out Within 24 Hours'}
+                  </span>
                 </button>
 
                 <p style={{ textAlign: 'center', fontSize: '0.8rem', color: 'rgba(240,244,255,0.3)' }}>

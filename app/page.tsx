@@ -118,7 +118,7 @@ export default function HomePage() {
               <div className="badge-cyan mb-8">Lake Charles, Louisiana</div>
 
               <h1
-                className="glow-text text-balance"
+                className="glow-text text-balance mask-reveal"
                 style={{
                   fontFamily: "var(--font-barlow), 'Barlow', sans-serif",
                   fontWeight: 800,

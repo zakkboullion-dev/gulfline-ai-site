@@ -318,3 +318,85 @@ body {
   .text-balance { text-wrap: balance; }
   .text-pretty  { text-wrap: pretty; }
 }
+
+/* ── Interaction feel ─────────────────────────────────────────────────────────
+   Small motion cues so the site answers every tap. All of it switches off under
+   prefers-reduced-motion at the bottom of this block. */
+
+/* Respond at once: anything pressable dips the moment it is touched. Inline text
+   links are unaffected, since a transform does nothing to an inline box. */
+a, button { -webkit-tap-highlight-color: transparent; }
+a:active, button:not(:disabled):active { transform: scale(0.97); }
+.btn-primary:not(:disabled):active { transform: scale(0.98); box-shadow: none; }
+
+/* Stage the focus: the field in use lights up, and so does its label. */
+.input-dark { min-height: 48px; }
+.input-dark:focus,
+.input-dark:focus-within {
+  box-shadow: 0 0 0 3px rgba(34,211,238,0.14);
+}
+div:has(> .input-dark:focus) > .label-dark { color: var(--cyan); }
+.label-dark { transition: color 0.2s; }
+@media (max-width: 640px) {
+  /* 16px text stops iPhones zooming into a field on focus. */
+  .input-dark { font-size: 1rem; }
+}
+
+/* Stage the focus: hovering one card in a group quiets its neighbours. */
+@media (hover: hover) {
+  .stage-group > * { transition: opacity 0.25s, transform 0.25s, border-color 0.3s; }
+  .stage-group:hover > *:not(:hover) { opacity: 0.55; }
+  .stage-group > *:hover { transform: translateY(-3px); }
+}
+
+/* Pulse to confirm: the check draws itself, then one ring pulses outward. */
+.success-check { position: relative; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: rgba(34,211,238,0.1); border: 1px solid rgba(34,211,238,0.3); }
+.success-check::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  border: 2px solid var(--cyan);
+  opacity: 0;
+  animation: confirm-pulse 0.7s ease-out 0.45s 1;
+}
+.success-check circle { stroke-dasharray: 76; stroke-dashoffset: 76; animation: draw 0.45s ease-out forwards; }
+.success-check path { stroke-dasharray: 20; stroke-dashoffset: 20; animation: draw 0.3s ease-out 0.35s forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes confirm-pulse {
+  0%   { opacity: 0.7; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.7); }
+}
+
+/* Crossfade with scale and blur when one icon or label replaces another. */
+.swap-in { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; animation: swap-in 0.2s ease-out; }
+@keyframes swap-in {
+  from { opacity: 0; transform: scale(0.85); filter: blur(4px); }
+  to   { opacity: 1; transform: scale(1); filter: blur(0); }
+}
+.spinner {
+  width: 1em; height: 1em; border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.35); border-top-color: #fff;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Reveal with masks: a headline wipes in from the left instead of popping. */
+.mask-reveal { animation: mask-reveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes mask-reveal {
+  from { clip-path: inset(-20% 100% -20% -20%); opacity: 0.4; }
+  to   { clip-path: inset(-20%); opacity: 1; }
+}
+
+/* Expand the same element: the mobile menu grows out of the header bar. */
+.menu-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.28s; visibility: hidden; }
+.menu-panel[data-open='true'] { grid-template-rows: 1fr; visibility: visible; }
+.menu-panel > div { overflow: hidden; min-height: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  a:active, button:not(:disabled):active,
+  .stage-group > *:hover { transform: none; }
+  .success-check::after, .swap-in, .mask-reveal { animation: none; }
+  .success-check circle, .success-check path { animation: none; stroke-dashoffset: 0; }
+  .menu-panel { transition: none; }
+}

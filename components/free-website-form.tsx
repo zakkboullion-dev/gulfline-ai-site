@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState } from 'react'
-import { CheckCircle2 } from 'lucide-react'
+import { SuccessCheck } from '@/components/success-check'
 import { trackLead } from '@/lib/track'
 
 // The claim form on /free-website. Posts to the same /api/contact route as the contact
@@ -92,14 +92,8 @@ export function FreeWebsiteForm() {
   if (sentTo) {
     return (
       <div className="glass-card" role="status" style={{ padding: 'clamp(1.75rem, 5vw, 2.5rem)', textAlign: 'center' }}>
-        <div
-          style={{
-            width: 64, height: 64, borderRadius: '50%',
-            background: 'rgba(34,211,238,0.1)', border: '1px solid rgba(34,211,238,0.3)',
-            display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.25rem',
-          }}
-        >
-          <CheckCircle2 size={30} color="var(--cyan)" />
+        <div style={{ marginBottom: '1.25rem' }}>
+          <SuccessCheck size={64} />
         </div>
         <h2 style={{ fontFamily: "var(--font-barlow), 'Barlow', sans-serif", fontWeight: 700, fontSize: '1.75rem', color: 'var(--white)', marginBottom: '0.75rem' }}>
           Got it. Your free website is claimed.
@@ -186,7 +180,9 @@ export function FreeWebsiteForm() {
       </div>
 
       <button type="submit" className="btn-primary" disabled={submitting} style={{ minHeight: 52, fontSize: '1rem' }}>
-        {submitting ? 'Sending...' : 'Claim My Free Website'}
+        <span key={submitting ? 'sending' : 'idle'} className="swap-in">
+          {submitting ? <><span className="spinner" aria-hidden="true" /> Sending...</> : 'Claim My Free Website'}
+        </span>
       </button>
 
       <p style={{ textAlign: 'center', fontSize: '0.85rem', color: 'rgba(240,244,255,0.4)', lineHeight: 1.6 }}>

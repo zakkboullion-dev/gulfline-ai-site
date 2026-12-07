@@ -7,6 +7,7 @@ import { plans } from '@/lib/site'
 export function PlanCards({ style }: { style?: CSSProperties }) {
   return (
     <div
+      className="stage-group"
       style={{
         display: 'grid', gap: '1.25rem', textAlign: 'left',
         gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 18rem), 1fr))',

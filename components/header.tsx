@@ -22,7 +22,7 @@ export function Header() {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20)
-    window.addEventListener('scroll', onScroll)
+    window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
@@ -91,16 +91,19 @@ export function Header() {
         {/* Mobile toggle */}
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="text-white/70 md:hidden hover:text-white"
-          aria-label="Toggle menu"
+          className="-mr-2 flex h-12 w-12 items-center justify-center text-white/70 md:hidden hover:text-white"
+          aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={mobileOpen}
         >
-          {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          <span key={mobileOpen ? 'close' : 'open'} className="swap-in">
+            {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </span>
         </button>
       </div>
 
       {/* Mobile Menu */}
-      {mobileOpen && (
-        <div className="border-t border-white/[0.06] bg-[#060C18]/95 backdrop-blur-xl md:hidden">
+      <div className="menu-panel md:hidden" data-open={mobileOpen}>
+        <div className="border-t border-white/[0.06] bg-[#060C18]/95 backdrop-blur-xl">
           <nav className="container mx-auto flex flex-col gap-1 px-4 py-4">
             {navItems.map((item) => (
               <Link
@@ -131,7 +134,7 @@ export function Header() {
             </Link>
           </nav>
         </div>
-      )}
+      </div>
     </header>
   )
 }
