@@ -1,0 +1,363 @@
+{
+  "shop": "Demo Panel Co.",
+  "note": "Made-up sample data. Every company, person and price is invented.",
+  "emails": [
+    {
+      "id": "e01",
+      "attachments": [],
+      "date": "2025-06-12",
+      "from": "Kyle Broussard <kbroussard@deltaelectric.example>",
+      "to": "office@demopanel.example",
+      "subject": "Quote Q-55821 - enclosure, breakers, duct",
+      "body": "Dana,\n\nPricing below as requested. Good for 30 days, stock items ship same day.\n\nLine Part #          Description                                         Qty   Unit price\n1   A-724820LP      Hoffman enclosure 72x48x20, NEMA 12, single door      1  $  3,180.00\n2   A-72P48         Hoffman back panel for 72x48 enclosure                1  $    412.00\n3   HDL36030        Square D PowerPact H breaker, 30A 3P 600V             6  $    398.00\n4   HDL36060        Square D PowerPact H breaker, 60A 3P 600V             2  $    462.00\n5   HJL36250        Square D PowerPact H main breaker, 250A 3P 600V       1  $  2,450.00\n6   G2X3LG6         Panduit wire duct 2x3 gray, 6 ft                     12  $     24.60\n7   NS35/7.5        DIN rail 35mm, 2 m                                   10  $     11.20\n\nFreight prepaid on orders over $1,500.\n\nKyle Broussard\nDelta Electrical Supply - Inside Sales"
+    },
+    {
+      "id": "e02",
+      "attachments": [],
+      "date": "2025-06-18",
+      "from": "Mike Thibodeaux <mthibodeaux@southlandauto.example>",
+      "to": "office@demopanel.example",
+      "subject": "RE: CompactLogix + PanelView pricing",
+      "body": "Hi Dana,\n\nHere's the Rockwell pricing for the Pelican job. These are your net prices.\n\nLine Part #          Description                                         Qty   Unit price\n1   1769-L33ER      Allen-Bradley CompactLogix 5370 controller            1  $  4,350.00\n2   1769-IQ16       Allen-Bradley 16-pt 24VDC input module                2  $    612.00\n3   1769-OB16       Allen-Bradley 16-pt 24VDC output module               1  $    540.00\n4   1769-IF4        Allen-Bradley 4-ch analog input module                1  $  1,105.00\n5   1769-PA4        Allen-Bradley CompactLogix power supply               1  $    680.00\n6   2713P-T7WD1     Allen-Bradley PanelView 5310 7in touch HMI            1  $  2,410.00\n\nLead time is about 2 weeks on the PanelView, the rest is on the shelf.\n\nThanks,\nMike\nSouthland Automation"
+    },
+    {
+      "id": "e03",
+      "attachments": [],
+      "date": "2025-06-25",
+      "from": "orders@deltaelectric.example",
+      "to": "office@demopanel.example",
+      "subject": "Order Confirmation SO-88213",
+      "body": "Thank you for your order.\n\nSales Order: SO-88213\nCustomer PO: DP-0611\nShip via: Our truck\n\nLine Part #          Description                                         Qty   Unit price\n1   2904601         Phoenix Contact QUINT4 power supply 24VDC 10A         2  $    386.00\n2   3044102         Phoenix Contact UT 4 terminal block, gray           400  $      1.38\n3   1201442         Phoenix Contact E/UK end clamp                       40  $      0.92\n\nThis is an automated message. Reply to reach your sales rep."
+    },
+    {
+      "id": "e04",
+      "attachments": [],
+      "date": "2025-07-02",
+      "from": "Tammy LeBlanc <tammy@coastalwire.example>",
+      "to": "office@demopanel.example",
+      "subject": "MTW spools",
+      "body": "Dana - 14 black and 14 blue are $96 a spool right now, 12 black is $138. All 500' spools of MTW. I can have 4 of each to you Thursday.\n\nTammy\nCoastal Wire & Cable"
+    },
+    {
+      "id": "e05",
+      "attachments": [
+        {
+          "name": "Q-2025-031.pdf",
+          "text": "DEMO PANEL CO.                                              QUOTE Q-2025-031\n1200 Industrial Pkwy, Lake Charles, LA 70601                Date: 07/08/2025\n(337) 555-0142  office@demopanel.example                    Valid 60 days\n\nBILL TO:\nPelican Refining\nAttn: Greg Hebert\n4400 Refinery Rd, Sulphur, LA 70663\n\nJob: Lift station control panel\n\nDescription                                                       Qty        Rate       Amount\nAllen-Bradley CompactLogix 5370 controller (1769-L33ER)             1    5,742.00     5,742.00\nAllen-Bradley 16-pt 24VDC input module (1769-IQ16)                  2      808.00     1,616.00\nAllen-Bradley 16-pt 24VDC output module (1769-OB16)                 1      713.00       713.00\nAllen-Bradley 4-ch analog input module (1769-IF4)                   1    1,459.00     1,459.00\nAllen-Bradley CompactLogix power supply (1769-PA4)                  1      898.00       898.00\nAllen-Bradley PanelView 5310 7in touch HMI (2713P-T7WD1)            1    3,181.00     3,181.00\nHoffman enclosure 72x48x20, NEMA 12, single door (A-724820LP)       1    4,198.00     4,198.00\nHoffman back panel for 72x48 enclosure (A-72P48)                    1      544.00       544.00\nSquare D PowerPact H breaker, 30A 3P 600V (HDL36030)                2      525.00     1,050.00\nPhoenix Contact QUINT4 power supply 24VDC 10A (2904601)             1      510.00       510.00\nPhoenix Contact UT 4 terminal block, gray (3044102)               120        1.82       218.40\nPhoenix Contact E/UK end clamp (1201442)                           12        1.21        14.52\nPanduit wire duct 2x3 gray, 6 ft (G2X3LG6)                          6       32.47       194.82\nDIN rail 35mm, 2 m (NS35/7.5)                                       4       14.78        59.12\nMTW 14 AWG wire, black, 500 ft spool (MTW14-BK-500)                 2      127.00       254.00\nMTW 14 AWG wire, blue (DC), 500 ft spool (MTW14-BL-500)             1      127.00       127.00\nEngineering and drawings (hr)                                      16      125.00     2,000.00\nShop labor - panel build (hr)                                      52       95.00     4,940.00\nUL 508A label                                                       1       45.00        45.00\nFreight - crated, to Sulphur                                        1      450.00       450.00\n\n                                                                           Subtotal    28,213.86\n                                             Sales tax (resale/exempt cert on file)         0.00\n                                                                              TOTAL  $ 28,213.86\n\nPricing valid 60 days. Lead time 4-6 weeks after approval."
+        }
+      ],
+      "date": "2025-07-08",
+      "from": "office@demopanel.example",
+      "to": "Greg Hebert <ghebert@pelicanrefining.example>",
+      "subject": "Quote Q-2025-031 - Lift station control panel",
+      "body": "Greg,\n\nAttached is our quote for the lift station control panel per your spec sheet. Let me know if you have questions.\n\nDana Fontenot\nOffice Manager, Demo Panel Co.\n1200 Industrial Pkwy, Lake Charles, LA 70601\n(337) 555-0142"
+    },
+    {
+      "id": "e06",
+      "attachments": [],
+      "date": "2025-07-15",
+      "from": "Wade Guidry <wguidry@baylinechem.example>",
+      "to": "office@demopanel.example",
+      "subject": "Site visit for the cooling tower panel",
+      "body": "Dana,\n\nCan Ray come out Tuesday at 9 to look at the cooling tower fan setup? Gate 3, ask for me. Need to get the drive panel on order this quarter.\n\nWade Guidry\nMaintenance Planner, Bayline Chemical - Plant 2"
+    },
+    {
+      "id": "e07",
+      "attachments": [
+        {
+          "name": "INV-1038.pdf",
+          "text": "DEMO PANEL CO.                                              INVOICE INV-1038\n1200 Industrial Pkwy, Lake Charles, LA 70601                Date: 08/01/2025\n(337) 555-0142  office@demopanel.example                    Customer PO: PR-18877\n\nBILL TO:\nPelican Refining\nAccounts Payable\n4400 Refinery Rd, Sulphur, LA 70663\n\nJob: Lift station control panel\n\nDescription                                                       Qty        Rate       Amount\nAllen-Bradley CompactLogix 5370 controller (1769-L33ER)             1    5,742.00     5,742.00\nAllen-Bradley 16-pt 24VDC input module (1769-IQ16)                  2      808.00     1,616.00\nAllen-Bradley 16-pt 24VDC output module (1769-OB16)                 1      713.00       713.00\nAllen-Bradley 4-ch analog input module (1769-IF4)                   1    1,459.00     1,459.00\nAllen-Bradley CompactLogix power supply (1769-PA4)                  1      898.00       898.00\nAllen-Bradley PanelView 5310 7in touch HMI (2713P-T7WD1)            1    3,181.00     3,181.00\nHoffman enclosure 72x48x20, NEMA 12, single door (A-724820LP)       1    4,198.00     4,198.00\nHoffman back panel for 72x48 enclosure (A-72P48)                    1      544.00       544.00\nSquare D PowerPact H breaker, 30A 3P 600V (HDL36030)                2      525.00     1,050.00\nPhoenix Contact QUINT4 power supply 24VDC 10A (2904601)             1      510.00       510.00\nPhoenix Contact UT 4 terminal block, gray (3044102)               120        1.82       218.40\nPhoenix Contact E/UK end clamp (1201442)                           12        1.21        14.52\nPanduit wire duct 2x3 gray, 6 ft (G2X3LG6)                          6       32.47       194.82\nDIN rail 35mm, 2 m (NS35/7.5)                                       4       14.78        59.12\nMTW 14 AWG wire, black, 500 ft spool (MTW14-BK-500)                 2      127.00       254.00\nMTW 14 AWG wire, blue (DC), 500 ft spool (MTW14-BL-500)             1      127.00       127.00\nEngineering and drawings (hr)                                      16      125.00     2,000.00\nShop labor - panel build (hr)                                      52       95.00     4,940.00\nUL 508A label                                                       1       45.00        45.00\nFreight - crated, to Sulphur                                        1      450.00       450.00\n\n                                                                           Subtotal    28,213.86\n                                             Sales tax (resale/exempt cert on file)         0.00\n                                                                              TOTAL  $ 28,213.86\n\nTerms: Net 30. Thank you for your business."
+        }
+      ],
+      "date": "2025-08-01",
+      "from": "office@demopanel.example",
+      "to": "ap@pelicanrefining.example",
+      "subject": "Invoice INV-1038 from Demo Panel Co.",
+      "body": "Hello,\n\nPlease find invoice INV-1038 attached for the lift station control panel (your PO PR-18877). Terms Net 30.\n\nDana Fontenot\nOffice Manager, Demo Panel Co.\n1200 Industrial Pkwy, Lake Charles, LA 70601\n(337) 555-0142"
+    },
+    {
+      "id": "e08",
+      "attachments": [],
+      "date": "2025-08-20",
+      "from": "Mike Thibodeaux <mthibodeaux@southlandauto.example>",
+      "to": "office@demopanel.example",
+      "subject": "PowerFlex 525s",
+      "body": "Dana,\n\nPowerFlex 525s for the Bayline fans: 5HP (25B-D010N114) is $1,690 each, and if they go with the bigger fan the 15HP (25B-D024N114) is $3,120. 2-3 weeks either way.\n\nMike"
+    },
+    {
+      "id": "e09",
+      "attachments": [
+        {
+          "name": "INV-1042.pdf",
+          "text": "DEMO PANEL CO.                                              INVOICE INV-1042\n1200 Industrial Pkwy, Lake Charles, LA 70601                Date: 09/19/2025\n(337) 555-0142  office@demopanel.example                    Customer PO: PO-71820\n\nBILL TO:\nBayline Chemical - Plant 2\nAttn: Accounts Payable\n900 Bayou Rd, Westlake, LA 70669\n\nJob: VFD panel, cooling tower fans\n\nDescription                                                       Qty        Rate       Amount\nHoffman enclosure 72x48x20, NEMA 12, single door (A-724820LP)       1    3,975.00     3,975.00\nHoffman back panel for 72x48 enclosure (A-72P48)                    1      515.00       515.00\nSquare D PowerPact H breaker, 30A 3P 600V (HDL36030)                3      498.00     1,494.00\nSquare D PowerPact H breaker, 60A 3P 600V (HDL36060)                1      578.00       578.00\nAllen-Bradley PowerFlex 525 drive, 5HP 480V (25B-D010N114)          3    2,113.00     6,339.00\nPanduit wire duct 2x3 gray, 6 ft (G2X3LG6)                          8       30.75       246.00\nDIN rail 35mm, 2 m (NS35/7.5)                                       4       14.00        56.00\nPhoenix Contact UT 4 terminal block, gray (3044102)                60        1.73       103.80\nPhoenix Contact E/UK end clamp (1201442)                            8        1.15         9.20\nMTW 12 AWG wire, black, 500 ft spool (MTW12-BK-500)                 1      173.00       173.00\nMTW 14 AWG wire, black, 500 ft spool (MTW14-BK-500)                 1      120.00       120.00\nShop labor - panel build (hr)                                      46       95.00     4,370.00\nUL 508A label                                                       1       45.00        45.00\nFreight - crated, to Westlake                                       1      450.00       450.00\n\n                                                                           Subtotal    18,474.00\n                                             Sales tax (resale/exempt cert on file)         0.00\n                                                                              TOTAL  $ 18,474.00\n\nTerms: Net 30. Thank you for your business."
+        }
+      ],
+      "date": "2025-09-19",
+      "from": "office@demopanel.example",
+      "to": "Wade Guidry <wguidry@baylinechem.example>",
+      "subject": "Invoice INV-1042 - cooling tower VFD panel",
+      "body": "Wade,\n\nInvoice INV-1042 attached for the cooling tower VFD panel, PO-71820. Contract pricing applied.\n\nDana Fontenot\nOffice Manager, Demo Panel Co.\n1200 Industrial Pkwy, Lake Charles, LA 70601\n(337) 555-0142"
+    },
+    {
+      "id": "e10",
+      "attachments": [],
+      "date": "2025-10-15",
+      "from": "Kyle Broussard <kbroussard@deltaelectric.example>",
+      "to": "office@demopanel.example",
+      "subject": "Quote Q-56940 - small enclosure + controls",
+      "body": "Dana,\n\nFor the Marsh Point pump panel:\n\nLine Part #          Description                                         Qty   Unit price\n1   A-302408LP      Hoffman enclosure 30x24x8, NEMA 12                    1  $    486.00\n2   A-30P24         Hoffman back panel for 30x24 enclosure                1  $     98.00\n3   XTCE025C10      Eaton contactor 25A, 120VAC coil                      2  $    148.00\n4   800FP-F3        Allen-Bradley 22mm push button, green                 4  $     38.00\n5   800FP-P4PN3R    Allen-Bradley 22mm pilot light, red 120V              2  $     46.00\n\nKyle"
+    },
+    {
+      "id": "e11",
+      "attachments": [
+        {
+          "name": "INV-1047.pdf",
+          "text": "DEMO PANEL CO.                                              INVOICE INV-1047\n1200 Industrial Pkwy, Lake Charles, LA 70601                Date: 10/30/2025\n(337) 555-0142  office@demopanel.example                    Customer PO: MP-2231\n\nBILL TO:\nMarsh Point Water Treatment\nAttn: Lisa Romero\n15 Levee St, Lake Charles, LA 70601\n\nJob: Pump alternator control panel\n\nDescription                                                       Qty        Rate       Amount\nHoffman enclosure 30x24x8, NEMA 12 (A-302408LP)                     1      642.00       642.00\nHoffman back panel for 30x24 enclosure (A-30P24)                    1      129.00       129.00\nEaton contactor 25A, 120VAC coil (XTCE025C10)                       2      195.00       390.00\nAllen-Bradley 22mm push button, green (800FP-F3)                    4       50.16       200.64\nAllen-Bradley 22mm pilot light, red 120V (800FP-P4PN3R)             2       60.72       121.44\nPhoenix Contact UT 4 terminal block, gray (3044102)                24        1.82        43.68\nPhoenix Contact E/UK end clamp (1201442)                            4        1.21         4.84\nPanduit wire duct 2x3 gray, 6 ft (G2X3LG6)                          2       32.47        64.94\nDIN rail 35mm, 2 m (NS35/7.5)                                       1       14.78        14.78\nMTW 14 AWG wire, black, 500 ft spool (MTW14-BK-500)                 1      127.00       127.00\nShop labor - panel build (hr)                                      14       95.00     1,330.00\nUL 508A label                                                       1       45.00        45.00\n\n                                                                           Subtotal     3,113.32\n                                             Sales tax (resale/exempt cert on file)         0.00\n                                                                              TOTAL  $  3,113.32\n\nTerms: Net 30. Thank you for your business."
+        }
+      ],
+      "date": "2025-10-30",
+      "from": "office@demopanel.example",
+      "to": "Lisa Romero <lromero@marshpointwater.example>",
+      "subject": "Invoice INV-1047 - pump alternator panel",
+      "body": "Lisa,\n\nInvoice INV-1047 attached for the pump alternator control panel (PO MP-2231). Picked up by your crew 10/28.\n\nDana Fontenot\nOffice Manager, Demo Panel Co.\n1200 Industrial Pkwy, Lake Charles, LA 70601\n(337) 555-0142"
+    },
+    {
+      "id": "e12",
+      "attachments": [],
+      "date": "2025-11-03",
+      "from": "dispatch@redfishfreight.example",
+      "to": "office@demopanel.example",
+      "subject": "LTL quote - crated panel",
+      "body": "Quote #RF-30318\nOrigin: Lake Charles, LA 70601\nDestination: Baton Rouge, LA area\nOne crated control panel, approx 650 lb, 80x56x30\nRate: $385.00 per crate, liftgate included\nValid 60 days.\n\nRedfish Freight Lines"
+    },
+    {
+      "id": "e13",
+      "attachments": [
+        {
+          "name": "INV-1051.pdf",
+          "text": "DEMO PANEL CO.                                              INVOICE INV-1051\n1200 Industrial Pkwy, Lake Charles, LA 70601                Date: 12/05/2025\n(337) 555-0142  office@demopanel.example                    Customer PO: 4500128876\n\nBILL TO:\nCrescent Polymers LLC\nAttn: Ben Arceneaux\n2100 Plant Rd, Plaquemine, LA 70764\n\nJob: Extruder line PLC panel\n\nDescription                                                       Qty        Rate       Amount\nAllen-Bradley CompactLogix 5370 controller (1769-L33ER)             1    5,742.00     5,742.00\nAllen-Bradley 16-pt 24VDC input module (1769-IQ16)                  2      808.00     1,616.00\nAllen-Bradley 16-pt 24VDC output module (1769-OB16)                 2      713.00     1,426.00\nAllen-Bradley 4-ch analog input module (1769-IF4)                   1    1,459.00     1,459.00\nAllen-Bradley CompactLogix power supply (1769-PA4)                  1      898.00       898.00\nAllen-Bradley PanelView 5310 7in touch HMI (2713P-T7WD1)            1    3,181.00     3,181.00\nHoffman enclosure 72x48x20, NEMA 12, single door (A-724820LP)       1    4,198.00     4,198.00\nHoffman back panel for 72x48 enclosure (A-72P48)                    1      544.00       544.00\nSquare D PowerPact H breaker, 30A 3P 600V (HDL36030)                2      525.00     1,050.00\nPhoenix Contact QUINT4 power supply 24VDC 10A (2904601)             1      510.00       510.00\nPhoenix Contact UT 4 terminal block, gray (3044102)               160        1.82       291.20\nPhoenix Contact E/UK end clamp (1201442)                           16        1.21        19.36\nPanduit wire duct 2x3 gray, 6 ft (G2X3LG6)                          8       32.47       259.76\nDIN rail 35mm, 2 m (NS35/7.5)                                       4       14.78        59.12\nMTW 14 AWG wire, black, 500 ft spool (MTW14-BK-500)                 2      127.00       254.00\nMTW 14 AWG wire, blue (DC), 500 ft spool (MTW14-BL-500)             1      127.00       127.00\nEngineering and drawings (hr)                                      12      125.00     1,500.00\nShop labor - panel build (hr)                                      58       95.00     5,510.00\nUL 508A label                                                       1       45.00        45.00\nFreight - crated, to Plaquemine                                     1      450.00       450.00\n\n                                                                           Subtotal    29,139.44\n                                             Sales tax (resale/exempt cert on file)         0.00\n                                                                              TOTAL  $ 29,139.44\n\nTerms: Net 30. Thank you for your business."
+        }
+      ],
+      "date": "2025-12-05",
+      "from": "office@demopanel.example",
+      "to": "Ben Arceneaux <barceneaux@crescentpoly.example>",
+      "subject": "Invoice INV-1051 - extruder line PLC panel",
+      "body": "Ben,\n\nInvoice INV-1051 for the extruder line PLC panel is attached (PO 4500128876).\n\nDana Fontenot\nOffice Manager, Demo Panel Co.\n1200 Industrial Pkwy, Lake Charles, LA 70601\n(337) 555-0142"
+    },
+    {
+      "id": "e14",
+      "attachments": [],
+      "date": "2026-01-08",
+      "from": "Southland Automation <news@southlandauto.example>",
+      "to": "office@demopanel.example",
+      "subject": "Notice: Rockwell Automation price adjustment",
+      "body": "Valued customer,\n\nRockwell Automation has announced a list price adjustment averaging 6% across most product families, effective February 1, 2026. Orders placed before that date will be honored at current pricing. Your Southland rep can confirm pricing on specific part numbers.\n\nSouthland Automation"
+    },
+    {
+      "id": "e15",
+      "attachments": [],
+      "date": "2026-01-20",
+      "from": "office@demopanel.example",
+      "to": "Customers <customers@demopanel.example>",
+      "subject": "Demo Panel Co. rate update",
+      "body": "Good afternoon,\n\nThank you for another good year. Starting February 1, 2026 our shop labor rate will be $105.00/hr and engineering/drawings $135.00/hr. Material pricing is unchanged and still quoted per job. Existing quotes will be honored.\n\nRay Fontenot\nOwner, Demo Panel Co."
+    },
+    {
+      "id": "e16",
+      "attachments": [],
+      "date": "2026-02-03",
+      "from": "Ray Fontenot <ray@demopanel.example>",
+      "to": "office@demopanel.example",
+      "subject": "Inventory Friday",
+      "body": "Dana - shop is closed Friday for inventory. Let Bayline know their drives will ship Monday instead.\n\nRay"
+    },
+    {
+      "id": "e17",
+      "attachments": [],
+      "date": "2026-02-17",
+      "from": "Mike Thibodeaux <mthibodeaux@southlandauto.example>",
+      "to": "office@demopanel.example",
+      "subject": "Updated Rockwell pricing (after increase)",
+      "body": "Dana,\n\nNew numbers after the Feb 1 increase, for the items you usually buy:\n\nLine Part #          Description                                         Qty   Unit price\n1   25B-D010N114    Allen-Bradley PowerFlex 525 drive, 5HP 480V           1  $  1,795.00\n2   1769-L33ER      Allen-Bradley CompactLogix 5370 controller            1  $  4,610.00\n3   5069-L320ER     Allen-Bradley CompactLogix 5380 controller            1  $  6,180.00\n4   1769-IQ16       Allen-Bradley 16-pt 24VDC input module                1  $    649.00\n\nThe 5380 (5069-L320ER) is what I'd steer Pelican toward for the tank farm job.\n\nMike"
+    },
+    {
+      "id": "e18",
+      "attachments": [
+        {
+          "name": "INV-1058.pdf",
+          "text": "DEMO PANEL CO.                                              INVOICE INV-1058\n1200 Industrial Pkwy, Lake Charles, LA 70601                Date: 03/02/2026\n(337) 555-0142  office@demopanel.example                    Customer PO: PO-73004\n\nBILL TO:\nBayline Chemical - Plant 2\nAttn: Accounts Payable\n900 Bayou Rd, Westlake, LA 70669\n\nJob: Add two fan drives to existing panel\n\nDescription                                                       Qty        Rate       Amount\nAllen-Bradley PowerFlex 525 drive, 5HP 480V (25B-D010N114)          2    2,244.00     4,488.00\nMTW 12 AWG wire, black, 500 ft spool (MTW12-BK-500)                 1      173.00       173.00\nShop labor - field retrofit (hr)                                   22      105.00     2,310.00\n\n                                                                           Subtotal     6,971.00\n                                             Sales tax (resale/exempt cert on file)         0.00\n                                                                              TOTAL  $  6,971.00\n\nTerms: Net 30. Thank you for your business."
+        }
+      ],
+      "date": "2026-03-02",
+      "from": "office@demopanel.example",
+      "to": "Wade Guidry <wguidry@baylinechem.example>",
+      "subject": "Invoice INV-1058 - two added fan drives",
+      "body": "Wade,\n\nInvoice INV-1058 attached for adding the two fan drives to the existing panel (PO-73004).\n\nDana Fontenot\nOffice Manager, Demo Panel Co.\n1200 Industrial Pkwy, Lake Charles, LA 70601\n(337) 555-0142"
+    },
+    {
+      "id": "e19",
+      "attachments": [],
+      "date": "2026-03-10",
+      "from": "Kyle Broussard <kbroussard@deltaelectric.example>",
+      "to": "office@demopanel.example",
+      "subject": "Quote Q-58102",
+      "body": "Dana, heads up that Square D and Hoffman both went up this month. Current pricing:\n\nLine Part #          Description                                         Qty   Unit price\n1   HDL36030        Square D PowerPact H breaker, 30A 3P 600V             4  $    412.00\n2   HDL36100        Square D PowerPact H breaker, 100A 3P 600V            2  $    689.00\n3   A-724820LP      Hoffman enclosure 72x48x20, NEMA 12, single door      1  $  3,340.00\n4   A-72P48         Hoffman back panel for 72x48 enclosure                1  $    428.00\n\nKyle"
+    },
+    {
+      "id": "e20",
+      "attachments": [],
+      "date": "2026-04-02",
+      "from": "Greg Hebert <ghebert@pelicanrefining.example>",
+      "to": "office@demopanel.example",
+      "subject": "MSA renewal - labor rate",
+      "body": "Dana,\n\nConfirming what Ray and I agreed for the MSA renewal: shop labor at $98.00/hr through December 2027. Engineering stays at your standard rate. Please reference MSA-2026-PR on invoices.\n\nGreg Hebert\nProcurement, Pelican Refining"
+    },
+    {
+      "id": "e21",
+      "attachments": [
+        {
+          "name": "INV-1063.pdf",
+          "text": "DEMO PANEL CO.                                              INVOICE INV-1063\n1200 Industrial Pkwy, Lake Charles, LA 70601                Date: 04/14/2026\n(337) 555-0142  office@demopanel.example                    Customer PO: PR-20931\n\nBILL TO:\nPelican Refining\nAccounts Payable\n4400 Refinery Rd, Sulphur, LA 70663\n\nJob: Tank farm PLC panel\n\nDescription                                                       Qty        Rate       Amount\nAllen-Bradley CompactLogix 5380 controller (5069-L320ER)            1    8,158.00     8,158.00\nAllen-Bradley 16-pt 24VDC input module (1769-IQ16)                  2      857.00     1,714.00\nAllen-Bradley 16-pt 24VDC output module (1769-OB16)                 1      713.00       713.00\nAllen-Bradley PanelView 5310 7in touch HMI (2713P-T7WD1)            1    3,181.00     3,181.00\nHoffman enclosure 72x48x20, NEMA 12, single door (A-724820LP)       1    4,409.00     4,409.00\nHoffman back panel for 72x48 enclosure (A-72P48)                    1      565.00       565.00\nSquare D PowerPact H breaker, 30A 3P 600V (HDL36030)                2      544.00     1,088.00\nPhoenix Contact QUINT4 power supply 24VDC 10A (2904601)             1      510.00       510.00\nPhoenix Contact UT 4 terminal block, gray (3044102)               140        1.82       254.80\nPhoenix Contact E/UK end clamp (1201442)                           14        1.21        16.94\nPanduit wire duct 2x3 gray, 6 ft (G2X3LG6)                          8       32.47       259.76\nDIN rail 35mm, 2 m (NS35/7.5)                                       4       14.78        59.12\nMTW 14 AWG wire, black, 500 ft spool (MTW14-BK-500)                 2      127.00       254.00\nMTW 14 AWG wire, blue (DC), 500 ft spool (MTW14-BL-500)             1      127.00       127.00\nEngineering and drawings (hr)                                      20      135.00     2,700.00\nShop labor - panel build (MSA rate) (hr)                           44       98.00     4,312.00\nUL 508A label                                                       1       45.00        45.00\nFreight - crated, to Sulphur                                        1      450.00       450.00\n\n                                                                           Subtotal    28,816.62\n                                             Sales tax (resale/exempt cert on file)         0.00\n                                                                              TOTAL  $ 28,816.62\n\nTerms: Net 30. Thank you for your business."
+        }
+      ],
+      "date": "2026-04-14",
+      "from": "office@demopanel.example",
+      "to": "ap@pelicanrefining.example",
+      "subject": "Invoice INV-1063 from Demo Panel Co.",
+      "body": "Hello,\n\nInvoice INV-1063 attached for the tank farm PLC panel, PO PR-20931, MSA-2026-PR.\n\nDana Fontenot\nOffice Manager, Demo Panel Co.\n1200 Industrial Pkwy, Lake Charles, LA 70601\n(337) 555-0142"
+    },
+    {
+      "id": "e22",
+      "attachments": [],
+      "date": "2026-05-06",
+      "from": "Ray Fontenot <ray@demopanel.example>",
+      "to": "office@demopanel.example",
+      "subject": "FW: PanelView",
+      "body": "Dana - see below. Use 2290 on the PanelViews from now on.\n\n---------- Forwarded message ----------\nFrom: Mike Thibodeaux <mthibodeaux@southlandauto.example>\nSubject: PanelView\n\nRay, good talking today. If you take 3 at a time I can do the PanelView 5310 7\" (2713P-T7WD1) at $2,290 each instead of $2,410.\n\nMike"
+    },
+    {
+      "id": "e23",
+      "attachments": [],
+      "date": "2026-05-20",
+      "from": "Lisa Romero <lromero@marshpointwater.example>",
+      "to": "office@demopanel.example",
+      "subject": "Thanks",
+      "body": "Dana, the alternator panel has been running great since startup. We'll have more work for you this summer.\n\nLisa"
+    },
+    {
+      "id": "e24",
+      "attachments": [
+        {
+          "name": "INV-1070.pdf",
+          "text": "DEMO PANEL CO.                                              INVOICE INV-1070\n1200 Industrial Pkwy, Lake Charles, LA 70601                Date: 06/10/2026\n(337) 555-0142  office@demopanel.example                    Customer PO: MP-2410\n\nBILL TO:\nMarsh Point Water Treatment\nAttn: Lisa Romero\n15 Levee St, Lake Charles, LA 70601\n\nJob: Replace tripped breakers, lift station 3\n\nDescription                                                       Qty        Rate       Amount\nSquare D PowerPact H breaker, 30A 3P 600V (HDL36030)                2      544.00     1,088.00\nService labor (hr)                                                  6      105.00       630.00\nTrip charge                                                         1      150.00       150.00\n\n                                                                           Subtotal     1,868.00\n                                             Sales tax (resale/exempt cert on file)         0.00\n                                                                              TOTAL  $  1,868.00\n\nTerms: Net 30. Thank you for your business."
+        }
+      ],
+      "date": "2026-06-10",
+      "from": "office@demopanel.example",
+      "to": "Lisa Romero <lromero@marshpointwater.example>",
+      "subject": "Invoice INV-1070 - lift station 3 breakers",
+      "body": "Lisa,\n\nInvoice INV-1070 attached for the breaker replacement at lift station 3.\n\nDana Fontenot\nOffice Manager, Demo Panel Co.\n1200 Industrial Pkwy, Lake Charles, LA 70601\n(337) 555-0142"
+    },
+    {
+      "id": "e25",
+      "attachments": [],
+      "date": "2026-06-22",
+      "from": "Tammy LeBlanc <tammy@coastalwire.example>",
+      "to": "office@demopanel.example",
+      "subject": "Copper went up again",
+      "body": "Hey Dana, copper's up so MTW is too: 14 black is $104 a spool now and 12 black is $149. Sorry!\n\nTammy"
+    },
+    {
+      "id": "e26",
+      "attachments": [
+        {
+          "name": "Q-2026-044.pdf",
+          "text": "DEMO PANEL CO.                                              QUOTE Q-2026-044\n1200 Industrial Pkwy, Lake Charles, LA 70601                Date: 07/28/2026\n(337) 555-0142  office@demopanel.example                    Valid 60 days\n\nBILL TO:\nCrescent Polymers LLC\nAttn: Ben Arceneaux\n2100 Plant Rd, Plaquemine, LA 70764\n\nJob: Chiller pump VFD panel (15HP)\n\nDescription                                                       Qty        Rate       Amount\nAllen-Bradley PowerFlex 525 drive, 15HP 480V (25B-D024N114)         1    4,118.00     4,118.00\nHoffman enclosure 72x48x20, NEMA 12, single door (A-724820LP)       1    4,409.00     4,409.00\nHoffman back panel for 72x48 enclosure (A-72P48)                    1      565.00       565.00\nSquare D PowerPact H breaker, 60A 3P 600V (HDL36060)                1      610.00       610.00\nEaton contactor 25A, 120VAC coil (XTCE025C10)                       1      195.00       195.00\nAllen-Bradley 22mm push button, green (800FP-F3)                    2       50.16       100.32\nAllen-Bradley 22mm pilot light, red 120V (800FP-P4PN3R)             2       60.72       121.44\nPhoenix Contact UT 4 terminal block, gray (3044102)                40        1.82        72.80\nPhoenix Contact E/UK end clamp (1201442)                            6        1.21         7.26\nPanduit wire duct 2x3 gray, 6 ft (G2X3LG6)                          4       32.47       129.88\nDIN rail 35mm, 2 m (NS35/7.5)                                       2       14.78        29.56\nMTW 12 AWG wire, black, 500 ft spool (MTW12-BK-500)                 1      197.00       197.00\nMTW 14 AWG wire, black, 500 ft spool (MTW14-BK-500)                 1      137.00       137.00\nEngineering and drawings (hr)                                       6      135.00       810.00\nShop labor - panel build (hr)                                      30      105.00     3,150.00\nUL 508A label                                                       1       45.00        45.00\nFreight - crated, to Plaquemine                                     1      475.00       475.00\n\n                                                                           Subtotal    15,172.26\n                                             Sales tax (resale/exempt cert on file)         0.00\n                                                                              TOTAL  $ 15,172.26\n\nPricing valid 60 days. Lead time 4-6 weeks after approval."
+        }
+      ],
+      "date": "2026-07-28",
+      "from": "office@demopanel.example",
+      "to": "Ben Arceneaux <barceneaux@crescentpoly.example>",
+      "subject": "Quote Q-2026-044 - chiller pump VFD panel",
+      "body": "Ben,\n\nQuote attached for the chiller pump VFD panel. Pricing held 60 days.\n\nDana Fontenot\nOffice Manager, Demo Panel Co.\n1200 Industrial Pkwy, Lake Charles, LA 70601\n(337) 555-0142"
+    },
+    {
+      "id": "e27",
+      "attachments": [],
+      "date": "2026-08-01",
+      "from": "Southland Automation <events@southlandauto.example>",
+      "to": "office@demopanel.example",
+      "subject": "Free webinar: EtherNet/IP basics for panel builders",
+      "body": "Join us Thursday at 11am for a free one-hour webinar on EtherNet/IP network design for control panels. Lunch provided for in-person attendees at our Lafayette branch.\n\nSouthland Automation"
+    },
+    {
+      "id": "e28",
+      "attachments": [],
+      "date": "2026-08-14",
+      "from": "Kyle Broussard <kbroussard@deltaelectric.example>",
+      "to": "office@demopanel.example",
+      "subject": "RE: power supplies + terminals",
+      "body": "Dana,\n\nQUINT4 24V 10A (2904601) is $402.00 now and the UT 4 gray terminals (3044102) are $1.44 each. Both in stock.\n\nKyle"
+    },
+    {
+      "id": "e29",
+      "attachments": [
+        {
+          "name": "INV-1081.pdf",
+          "text": "DEMO PANEL CO.                                              INVOICE INV-1081\n1200 Industrial Pkwy, Lake Charles, LA 70601                Date: 09/15/2026\n(337) 555-0142  office@demopanel.example                    Customer PO: PO-75112\n\nBILL TO:\nBayline Chemical - Plant 2\nAttn: Accounts Payable\n900 Bayou Rd, Westlake, LA 70669\n\nJob: Main distribution panel, Plant 2\n\nDescription                                                       Qty        Rate       Amount\nHoffman enclosure 72x48x20, NEMA 12, single door (A-724820LP)       1    4,175.00     4,175.00\nHoffman back panel for 72x48 enclosure (A-72P48)                    1      535.00       535.00\nSquare D PowerPact H main breaker, 250A 3P 600V (HJL36250)          1    3,063.00     3,063.00\nSquare D PowerPact H breaker, 100A 3P 600V (HDL36100)               2      861.00     1,722.00\nSquare D PowerPact H breaker, 60A 3P 600V (HDL36060)                3      578.00     1,734.00\nPanduit wire duct 2x3 gray, 6 ft (G2X3LG6)                          6       30.75       184.50\nDIN rail 35mm, 2 m (NS35/7.5)                                       3       14.00        42.00\nShop labor - panel build (hr)                                      40      105.00     4,200.00\nUL 508A label                                                       1       45.00        45.00\nFreight - crated, to Westlake                                       1      475.00       475.00\n\n                                                                           Subtotal    16,175.50\n                                             Sales tax (resale/exempt cert on file)         0.00\n                                                                              TOTAL  $ 16,175.50\n\nTerms: Net 30. Thank you for your business."
+        }
+      ],
+      "date": "2026-09-15",
+      "from": "office@demopanel.example",
+      "to": "Wade Guidry <wguidry@baylinechem.example>",
+      "subject": "Invoice INV-1081 - Plant 2 main distribution panel",
+      "body": "Wade,\n\nInvoice INV-1081 attached for the main distribution panel, PO-75112. Contract pricing applied.\n\nDana Fontenot\nOffice Manager, Demo Panel Co.\n1200 Industrial Pkwy, Lake Charles, LA 70601\n(337) 555-0142"
+    },
+    {
+      "id": "e30",
+      "attachments": [],
+      "date": "2026-09-30",
+      "from": "Mike Thibodeaux <mthibodeaux@southlandauto.example>",
+      "to": "office@demopanel.example",
+      "subject": "15HP 525",
+      "body": "Dana - the 15HP PowerFlex 525 (25B-D024N114) is $3,295 now. The Crescent drive is on the truck.\n\nMike"
+    },
+    {
+      "id": "e31",
+      "attachments": [
+        {
+          "name": "INV-1086.pdf",
+          "text": "DEMO PANEL CO.                                              INVOICE INV-1086\n1200 Industrial Pkwy, Lake Charles, LA 70601                Date: 10/08/2026\n(337) 555-0142  office@demopanel.example                    Customer PO: 4500131902\n\nBILL TO:\nCrescent Polymers LLC\nAttn: Ben Arceneaux\n2100 Plant Rd, Plaquemine, LA 70764\n\nJob: Chiller pump VFD panel (15HP)\n\nDescription                                                       Qty        Rate       Amount\nAllen-Bradley PowerFlex 525 drive, 15HP 480V (25B-D024N114)         1    4,118.00     4,118.00\nHoffman enclosure 72x48x20, NEMA 12, single door (A-724820LP)       1    4,409.00     4,409.00\nHoffman back panel for 72x48 enclosure (A-72P48)                    1      565.00       565.00\nSquare D PowerPact H breaker, 60A 3P 600V (HDL36060)                1      610.00       610.00\nEaton contactor 25A, 120VAC coil (XTCE025C10)                       1      195.00       195.00\nAllen-Bradley 22mm push button, green (800FP-F3)                    2       50.16       100.32\nAllen-Bradley 22mm pilot light, red 120V (800FP-P4PN3R)             2       60.72       121.44\nPhoenix Contact UT 4 terminal block, gray (3044102)                40        1.82        72.80\nPhoenix Contact E/UK end clamp (1201442)                            6        1.21         7.26\nPanduit wire duct 2x3 gray, 6 ft (G2X3LG6)                          4       32.47       129.88\nDIN rail 35mm, 2 m (NS35/7.5)                                       2       14.78        29.56\nMTW 12 AWG wire, black, 500 ft spool (MTW12-BK-500)                 1      197.00       197.00\nMTW 14 AWG wire, black, 500 ft spool (MTW14-BK-500)                 1      137.00       137.00\nEngineering and drawings (hr)                                       6      135.00       810.00\nShop labor - panel build (hr)                                      30      105.00     3,150.00\nUL 508A label                                                       1       45.00        45.00\nFreight - crated, to Plaquemine                                     1      475.00       475.00\n\n                                                                           Subtotal    15,172.26\n                                             Sales tax (resale/exempt cert on file)         0.00\n                                                                              TOTAL  $ 15,172.26\n\nTerms: Net 30. Thank you for your business."
+        }
+      ],
+      "date": "2026-10-08",
+      "from": "office@demopanel.example",
+      "to": "Ben Arceneaux <barceneaux@crescentpoly.example>",
+      "subject": "Invoice INV-1086 - chiller pump VFD panel",
+      "body": "Ben,\n\nInvoice INV-1086 attached for the chiller pump VFD panel (PO 4500131902), billed at the Q-2026-044 quoted prices.\n\nDana Fontenot\nOffice Manager, Demo Panel Co.\n1200 Industrial Pkwy, Lake Charles, LA 70601\n(337) 555-0142"
+    },
+    {
+      "id": "e32",
+      "attachments": [],
+      "date": "2026-10-21",
+      "from": "dispatch@redfishfreight.example",
+      "to": "office@demopanel.example",
+      "subject": "Updated LTL rates",
+      "body": "Quote #RF-33870\nCrated control panel, Lake Charles origin:\n- Baton Rouge / Plaquemine area: $410.00 per crate\n- Local (Lake Charles, Sulphur, Westlake): $295.00 per crate\nLiftgate included. Valid through 3/31/2027.\n\nRedfish Freight Lines"
+    },
+    {
+      "id": "e33",
+      "attachments": [
+        {
+          "name": "INV-1090.pdf",
+          "text": "DEMO PANEL CO.                                              INVOICE INV-1090\n1200 Industrial Pkwy, Lake Charles, LA 70601                Date: 11/12/2026\n(337) 555-0142  office@demopanel.example                    Customer PO: PR-22410\n\nBILL TO:\nPelican Refining\nAccounts Payable\n4400 Refinery Rd, Sulphur, LA 70663\n\nJob: Spare parts\n\nDescription                                                       Qty        Rate       Amount\nAllen-Bradley PanelView 5310 7in touch HMI (2713P-T7WD1)            1    3,023.00     3,023.00\nAllen-Bradley PowerFlex 525 drive, 5HP 480V (25B-D010N114)          1    2,369.00     2,369.00\nPhoenix Contact QUINT4 power supply 24VDC 10A (2904601)             2      531.00     1,062.00\nPhoenix Contact UT 4 terminal block, gray (3044102)                50        1.90        95.00\nFreight - local delivery                                            1      340.00       340.00\n\n                                                                           Subtotal     6,889.00\n                                             Sales tax (resale/exempt cert on file)         0.00\n                                                                              TOTAL  $  6,889.00\n\nTerms: Net 30. Thank you for your business."
+        }
+      ],
+      "date": "2026-11-12",
+      "from": "office@demopanel.example",
+      "to": "ap@pelicanrefining.example",
+      "subject": "Invoice INV-1090 from Demo Panel Co.",
+      "body": "Hello,\n\nInvoice INV-1090 attached for spare parts, PO PR-22410, MSA-2026-PR.\n\nDana Fontenot\nOffice Manager, Demo Panel Co.\n1200 Industrial Pkwy, Lake Charles, LA 70601\n(337) 555-0142"
+    }
+  ]
+}
