@@ -2,19 +2,142 @@ import Link from 'next/link'
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
 import { pageMetadata } from '@/lib/site'
-import { ExternalLink, ArrowRight, Lock } from 'lucide-react'
+import { ExternalLink, ArrowRight, Lock, Hammer } from 'lucide-react'
 import { SitePreview } from '@/components/site-preview'
 
 export const metadata = pageMetadata({
   title: 'Website Portfolio: Lake Charles Businesses & Churches | Gulfline AI',
-  description: 'Web projects built by Gulfline AI in Lake Charles, Louisiana: local business sites, church websites, political campaign pages, seafood companies, and more. Real work for real clients.',
+  description: 'Web projects built by Gulfline AI in Lake Charles, Louisiana: local business sites, client portals, web apps, church websites, and more. Real work for real clients.',
   path: '/portfolio',
 })
 
-const projects = [
+type Project = {
+  name: string
+  url: string | null
+  category: string
+  location: string
+  tags: string[]
+  description: string
+  built: string[]
+  partner: string | null
+  // Saved screenshot in /public/images/portfolio (made with gulfline-videos/social/siteshots.mjs).
+  image?: string
+  // For entries with no public link: 'private' is a login-only product, 'building' is work in progress.
+  state?: 'private' | 'building'
+}
+
+const projects: Project[] = [
+  {
+    name: 'Blaze Tint',
+    url: 'https://blazetint.com',
+    image: '/images/portfolio/blaze-tint.jpg',
+    category: 'Window Tint Shop Website',
+    location: 'Sulphur, Louisiana',
+    tags: ['Website', 'Quote Tool', 'Local Business'],
+    description:
+      'A Sulphur window tint shop needed a site that answers the first question every caller asks: how much for my car? We built a fast site with a quote tool, so customers pick their vehicle and tint and see a price before they ever pick up the phone.',
+    built: [
+      'Custom website design built from scratch',
+      'Quote tool: pick a vehicle and tint, see a price',
+      'Services, tint shades, and gallery pages',
+      'Domain moved over and launched on blazetint.com',
+      'Mobile-first and fast-loading',
+    ],
+    partner: null,
+  },
+  {
+    name: 'Expert Business & Tax Advisors',
+    url: 'https://expertadvisorsla.com',
+    image: '/images/portfolio/expert-advisors.jpg',
+    category: 'Bookkeeping & Tax Firm Website',
+    location: 'Kinder, Louisiana',
+    tags: ['Website', 'Booking', 'Web App'],
+    description:
+      'Jacob LaCour’s bookkeeping, payroll, and tax firm was rebranding and needed a new site to match. We rebuilt it under the new name with online booking, then added a time clock his business clients use to track their employees’ hours.',
+    built: [
+      'Full rebuild and launch under the new brand',
+      'Online booking pages for consultations',
+      'Service pages for bookkeeping, payroll, tax, and CFO work',
+      'Employee time clock with office, employer, and employee logins',
+      'Mobile-first and fast-loading',
+    ],
+    partner: null,
+  },
+  {
+    name: 'DHDO Client Portal & CRM',
+    url: null,
+    state: 'private',
+    category: 'Client Portal / CRM / Web App',
+    location: 'Lake Charles, Louisiana',
+    tags: ['Client Portal', 'CRM', 'Web App'],
+    description:
+      'DHDO sells property documentation, and that documentation needs somewhere to live. A 3D scan is worth nothing if the homeowner can’t find it two years later, mid-claim, on a phone. We built the platform their service runs on: each property’s 3D model, floor plans, photos, and tagged inventory behind a private client login, plus the staff side where the team manages clients, scans, and requests.',
+    built: [
+      'Secure per-client login and access control',
+      'Hosted 3D model and floor-plan viewer',
+      'Home inventory tagged with make, model, serial, and replacement value',
+      'One-click shareable property links, homeowner to adjuster',
+      'Staff CRM: clients, scans, referrals, and notifications',
+      'Works on phone, tablet, and desktop',
+    ],
+    partner: null,
+  },
+  {
+    name: 'DHDO Scan',
+    url: 'https://dhdoscan.com',
+    image: '/images/portfolio/dhdo-scan.jpg',
+    category: 'Business Website',
+    location: 'Lake Charles, Louisiana',
+    tags: ['Website', 'Lead Capture'],
+    description:
+      'The front door for a Lake Charles company selling something most people have never bought before: 3D property scanning and home inventory, done before a storm, so you are not arguing with an insurer from memory afterwards. The site had to explain the idea, earn trust fast, and turn that into a booked scan.',
+    built: [
+      'Custom design built from scratch',
+      'Explains an unfamiliar service in plain terms',
+      'Book-a-scan and lead capture',
+      'Service and pricing pages',
+      'Mobile-optimized',
+    ],
+    partner: null,
+  },
+  {
+    name: 'DHDO Mobile App',
+    url: null,
+    state: 'building',
+    category: 'App Development',
+    location: 'Lake Charles, Louisiana',
+    tags: ['Mobile App', 'In Progress'],
+    description:
+      'The next step for DHDO: the client portal as an app. Homeowners will be able to sign up, open their property record, and keep their home inventory up to date from their phone. This one is in active development.',
+    built: [
+      'App version of the client portal',
+      'Sign-up and plans inside the app',
+      'Home inventory from your phone',
+      'In development now',
+    ],
+    partner: null,
+  },
+  {
+    name: 'Precision Auto Shine',
+    url: 'https://precision-demo-a.vercel.app',
+    image: '/images/portfolio/precision-auto-shine.jpg',
+    category: 'Mobile Detailing Website',
+    location: 'Sulphur, Louisiana',
+    tags: ['Website', 'Local Business'],
+    description:
+      'A mobile detailer who runs his whole business from his phone needed a site that looks as sharp as his work. We designed a dark showroom-style site around his logo, with his services and a simple way to request a detail.',
+    built: [
+      'Custom dark design built around the logo',
+      'Service and package pages',
+      'Request-a-detail form',
+      'Mobile-first and fast-loading',
+    ],
+    partner: null,
+  },
   {
     name: "Mazen's",
     url: 'https://mazens.com',
+    image: '/images/portfolio/mazens.jpg',
     category: 'Restaurant Website',
     location: 'Lake Charles, Louisiana',
     tags: ['Website', 'Restaurant'],
@@ -32,6 +155,7 @@ const projects = [
   {
     name: 'Zion Travelers Baptist Church',
     url: 'https://zion-travelers-website.vercel.app/',
+    image: '/images/portfolio/zion-travelers.jpg',
     category: 'Nonprofit / Church Website',
     location: 'Iowa, Louisiana',
     tags: ['Nonprofit', 'Website', 'Pro Bono'],
@@ -50,6 +174,7 @@ const projects = [
   {
     name: 'First Christian Church (Disciples of Christ)',
     url: 'https://first-christian-sulphur-website.vercel.app/',
+    image: '/images/portfolio/first-christian.jpg',
     category: 'Nonprofit / Church Website',
     location: 'Sulphur, Louisiana',
     tags: ['Nonprofit', 'Website', 'Pro Bono'],
@@ -68,6 +193,7 @@ const projects = [
   {
     name: "Jab's Seafood",
     url: 'https://jabsseafood.com',
+    image: '/images/portfolio/jabs-seafood.jpg',
     category: 'Local Business Website',
     location: 'Hackberry, Louisiana',
     tags: ['Website', 'Local Business'],
@@ -78,6 +204,7 @@ const projects = [
   {
     name: 'Joey for Judge',
     url: 'https://joeyforjudge.com',
+    image: '/images/portfolio/joey-for-judge.jpg',
     category: 'Political Campaign Website',
     location: 'Louisiana',
     tags: ['Campaign Site', 'Fast Turnaround'],
@@ -144,7 +271,7 @@ export default function PortfolioPage() {
                       rel="noopener noreferrer"
                       style={{ display: 'block', overflow: 'hidden', borderBottom: '1px solid var(--border)' }}
                     >
-                      <SitePreview url={project.url} name={project.name} />
+                      <SitePreview url={project.url} name={project.name} image={project.image} />
                     </a>
                   ) : (
                     <div
@@ -173,13 +300,13 @@ export default function PortfolioPage() {
                           color: 'var(--cyan)',
                         }}
                       >
-                        <Lock size={22} />
+                        {project.state === 'building' ? <Hammer size={22} /> : <Lock size={22} />}
                       </span>
                       <span style={{ fontFamily: "var(--font-barlow), 'Barlow', sans-serif", fontWeight: 700, fontSize: '1.15rem', color: 'var(--white)' }}>
                         {project.name}
                       </span>
                       <span style={{ fontSize: '0.8rem', color: 'var(--muted)' }}>
-                        Secure client portal — private by design
+                        {project.state === 'building' ? 'In development' : 'Secure client portal, private by design'}
                       </span>
                     </div>
                   )}
@@ -207,7 +334,7 @@ export default function PortfolioPage() {
                       <span
                         style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', border: '1px solid var(--border-mid)', borderRadius: '8px', padding: '0.6rem 1.1rem', fontSize: '0.85rem', fontFamily: "var(--font-barlow), 'Barlow', sans-serif", fontWeight: 500, color: 'rgba(240,244,255,0.4)', flexShrink: 0 }}
                       >
-                        <Lock size={13} /> Private Portal
+                        {project.state === 'building' ? <><Hammer size={13} /> In Progress</> : <><Lock size={13} /> Private Portal</>}
                       </span>
                     )}
                   </div>

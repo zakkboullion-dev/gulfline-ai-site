@@ -3,10 +3,12 @@
 interface SitePreviewProps {
   url: string
   name: string
+  // Our own saved screenshot in /public. Without it the card asks a screenshot service, which is rate-limited.
+  image?: string
 }
 
-export function SitePreview({ url, name }: SitePreviewProps) {
-  const src = `https://api.microlink.io/?url=${encodeURIComponent(url)}&screenshot=true&meta=false&embed=screenshot.url`
+export function SitePreview({ url, name, image }: SitePreviewProps) {
+  const src = image ?? `https://api.microlink.io/?url=${encodeURIComponent(url)}&screenshot=true&meta=false&embed=screenshot.url`
 
   return (
     <div

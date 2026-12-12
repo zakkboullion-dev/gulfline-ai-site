@@ -35,6 +35,10 @@ PORTFOLIO (live sites we have built):
 - jabsseafood.com — Louisiana seafood business (partnership with Bryant Marketing)
 - joeyforjudge.com — Louisiana political campaign site (partnership with Bryant Marketing)
 - mazens.com — restaurant website
+- blazetint.com — window tint shop in Sulphur, with a quote tool
+- expertadvisorsla.com — bookkeeping and tax firm in Kinder, with online booking and an employee time clock
+- dhdoscan.com — DHDO, a Lake Charles property documentation company; we also built their client portal and CRM, and a mobile app is in development
+- Precision Auto Shine — mobile detailing site in Sulphur
 - Two Sulphur, LA church websites, built free through our nonprofit program (see /nonprofit)
 
 CONTACT:
